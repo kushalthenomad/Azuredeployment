@@ -1,0 +1,79 @@
+<div class="container">
+  <h1>Employee Management</h1>
+
+  <section class="form-section">
+    <h2>Add Employee</h2>
+
+    <form (ngSubmit)="addEmployee()">
+
+      <input
+        type="text"
+        name="name"
+        placeholder="Employee name"
+        [(ngModel)]="newEmployee.name"
+        required
+      />
+
+      <input
+        type="email"
+        name="email"
+        placeholder="Email address"
+        [(ngModel)]="newEmployee.email"
+        required
+      />
+
+      <input
+        type="text"
+        name="department"
+        placeholder="Department"
+        [(ngModel)]="newEmployee.department"
+        required
+      />
+
+      <button type="submit">Add Employee</button>
+
+    </form>
+  </section>
+
+  @if (successMessage) {
+    <p class="success">{{ successMessage }}</p>
+  }
+
+  @if (errorMessage) {
+    <p class="error">{{ errorMessage }}</p>
+  }
+
+  <section class="employee-section">
+    <h2>Employees</h2>
+
+    @if (loading) {
+      <p>Loading employees...</p>
+    } @else {
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Department</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (employee of employees; track employee.id) {
+            <tr>
+              <td>{{ employee.id }}</td>
+              <td>{{ employee.name }}</td>
+              <td>{{ employee.email }}</td>
+              <td>{{ employee.department }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4">No employees found.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </section>
+</div>
