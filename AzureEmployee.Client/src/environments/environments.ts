@@ -1,4 +1,4 @@
 export const environment = {
   production: false,
-  apiUrl: 'https://localhost:7291'
+  apiUrl: 'azureemployee-api-bse9h5cmg9gjfbdq.centralindia-01.azurewebsites.net'
 };
