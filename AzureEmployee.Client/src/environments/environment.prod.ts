@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://YOUR-API-APP.azurewebsites.net'
+  apiUrl: 'azureemployee-api-bse9h5cmg9gjfbdq.centralindia-01.azurewebsites.net'
 };
